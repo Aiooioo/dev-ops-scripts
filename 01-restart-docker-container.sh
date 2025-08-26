@@ -9,7 +9,7 @@ CONTAINER_PORT=8000
 # 处理容器部分：检查并删除指定名称的运行中容器
 # ==============================================
 
-running_containers=$(docker ps --filter "name=^/$CONTAINER_NAME$" --quiet)
+running_container=$(docker ps --filter "name=^/$CONTAINER_NAME$" --quiet)
 
 if [ -n "$running_container" ]; then
     echo "Container with the specified name: $CONTAINER_NAME is running. Stopping it..."
@@ -25,6 +25,7 @@ if [ -n "$running_container" ]; then
     fi
 else
     echo "No running container found with the specified name: $CONTAINER_NAME."
+fi
 
 # ==============================================
 # 处理镜像部分：检查并删除指定名称的镜像
@@ -57,6 +58,7 @@ docker pull "$IMAGE_NAME"
 if [ $? -ne 0 ]; then
     echo "Failed to pull the latest image with the specified name: $IMAGE_NAME."
     exit 1
+fi
 
 
 echo "Restart docker container with the specified name: $IMAGE_NAME ..."
